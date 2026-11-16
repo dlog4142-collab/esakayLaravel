@@ -16,6 +16,7 @@ return new class extends Migration
                 ->cascadeOnDelete();
 
             $table->string('vehicle_type', 50);
+            $table->unsignedTinyInteger('seaters');
             $table->string('brand', 100);
             $table->string('model', 100);
             $table->string('plate_number', 20)->unique();
