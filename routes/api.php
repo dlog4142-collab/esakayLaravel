@@ -10,7 +10,9 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::controller(UserController::class)->group(function () {
-    Route::post('register', 'register');
+    Route::get('users', 'userLists');
+    Route::post('user/register', 'userRegister');
+    Route::patch('user/patch/{id}', 'userPatch');
 });
 
 Route::controller(AuthController::class)->group(function () {
