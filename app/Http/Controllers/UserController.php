@@ -12,7 +12,9 @@ class UserController extends Controller
 {
     public function userLists(): JsonResponse
     {
-        $users = DB::table('users')->paginate(10);
+        $users = DB::table('users')->get();
+
+        Log:info($users);
 
         $response = [
             'users' => $users,
@@ -23,6 +25,7 @@ class UserController extends Controller
 
     public function userRegister(Request $request): JsonResponse
     {
+
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
@@ -39,12 +42,14 @@ class UserController extends Controller
             );
         }
 
-        $input = $request->only([
+        $req = [
             'name',
             'email',
             'phone',
             'password',
-        ]);
+        ];
+
+        $input = $request->only($req);
 
         $input['password'] = bcrypt($input['password']);
 

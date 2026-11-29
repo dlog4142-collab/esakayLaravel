@@ -2,64 +2,50 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Passenger;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
 
 class PassengerController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function register(Request $request)
     {
-        //
-    }
+        $validator = Validator::make($request->all(), [
+        'user_id' => 'required|integer|exists:users,id',
+        'preferred_payment_method' => 'nullable|in:cash,gcash',
+        'emergency_contact_name' => 'nullable|string|max:255',
+        'emergency_contact_phone' => 'nullable|string|max:20',
+        'special_instructions' => 'nullable|string',
+        ]);
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+        if ($validator->fails()) {
+            return response()->json([
+            'success' => false,
+            'message' => 'Validation error.',
+            'errors' => $validator->errors()
+            ], 422);
+        }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+        try {
+            DB::table('passengers')->insertGetId([
+            'user_id' => $request->user_id,
+            'preferred_payment_method' => $request->preferred_payment_method ?? 'cash',
+            'emergency_contact_name' => $request->emergency_contact_name,
+            'emergency_contact_phone' => $request->emergency_contact_phone,
+            'special_instructions' => $request->special_instructions,
+            'created_at' => now(),
+            'updated_at' => now(),
+            ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Passenger $passenger)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Passenger $passenger)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Passenger $passenger)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Passenger $passenger)
-    {
-        //
+            return response()->json([
+                'success' => true
+            ], 201);
+        } catch (\Exception $e) {
+            return response()->json([
+            'success' => false,
+            'message' => 'Passenger registration failed.',
+            'error' => $e->getMessage()
+            ], 500);
+        }
     }
 }

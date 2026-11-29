@@ -55,10 +55,10 @@ return new class extends Migration
             'urgent'
             ])->default('medium');
 
-            $table->timestamps();
-
             $table->index(['vehicle_id', 'status']);
-            $table->index('next_maintenance_date');
+            $table->date('next_maintenance_date')->nullable();
+
+            $table->timestamps();
         });
     }
 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PassengerController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -15,9 +16,13 @@ Route::controller(UserController::class)->group(function () {
     Route::patch('user/patch/{id}', 'userPatch');
 });
 
+Route::controller(PassengerController::class)->group(function () {
+    Route::post('passenger/register', 'register');
+});
+
 Route::controller(AuthController::class)->group(function () {
-    Route::post('auth/login', 'login');
-    Route::post('auth/logout', 'logout');
+    Route::post('auth/signIn', 'authLogin');
+    Route::post('auth/signOut', 'signOut');
 });
 
 /**Route::middleware('auth:sanctum')->group(function () {
