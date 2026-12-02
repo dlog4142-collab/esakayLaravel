@@ -8,6 +8,32 @@ use Illuminate\Http\Request;
 
 class PassengerController extends Controller
 {
+    public function passengersList()
+    {
+        $passengers = DB::table('users')
+        ->join('passengers', 'users.id', '=', 'passengers.user_id')
+        ->select(
+            'users.id',
+            'users.name',
+            'users.email',
+            'users.phone',
+            'users.role',
+            'users.status',
+            'passengers.preferred_payment_method',
+            'passengers.loyalty_points',
+            'passengers.emergency_contact_name',
+            'passengers.emergency_contact_phone',
+            'passengers.special_instructions'
+        )
+        ->get();
+
+        $response = [
+            'passengers' => $passengers,
+        ];
+
+        return response()->json($response, 200);
+    }
+
     public function register(Request $request)
     {
         $validator = Validator::make($request->all(), [

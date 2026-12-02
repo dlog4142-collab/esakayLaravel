@@ -17,6 +17,7 @@ Route::controller(UserController::class)->group(function () {
 });
 
 Route::controller(PassengerController::class)->group(function () {
+    Route::get('passengers', 'passengersList');
     Route::post('passenger/register', 'register');
 });
 
