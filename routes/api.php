@@ -19,6 +19,8 @@ Route::controller(UserController::class)->group(function () {
 Route::controller(PassengerController::class)->group(function () {
     Route::get('passengers', 'passengersList');
     Route::post('passenger/register', 'register');
+    Route::put('/passenger/{id}', 'passengerPatch');
+    Route::delete('/passenger/{id}', 'destroy');
 });
 
 Route::controller(AuthController::class)->group(function () {

@@ -11,41 +11,21 @@ class Controller extends BaseController
     use AuthorizesRequests;
     use ValidatesRequests;
 
-    /**
-     * Success response method.
-     *
-     * @param mixed $result
-     * @param string $message
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function sendResponse($result, $message)
+    public function sendResponse($data = null, $message = 'Success')
     {
-        $response = [
-            'data' => $result,
+        return response()->json([
+            'success' => true,
             'message' => $message,
-        ];
-
-        return response()->json($response, 200);
+            'data' => $data,
+        ]);
     }
 
-    /**
-     * Error response method.
-     *
-     * @param string $error
-     * @param mixed $errorMessages
-     * @param int $code
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function sendError($error, $errorMessages = [], $code = 404)
+    public function sendError($message = 'Something went wrong.', $errors = null, $code = 400)
     {
-        $response = [
-            'message' => $error,
-        ];
-
-        if (!empty($errorMessages)) {
-            $response['data'] = $errorMessages;
-        }
-
-        return response()->json($response, $code);
+        return response()->json([
+        'success' => false,
+        'message' => $message,
+        'errors' => $errors,
+        ], $code);
     }
 }
